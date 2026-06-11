@@ -439,6 +439,52 @@ section{position:relative;width:100%}
 .to-top:hover{border-color:var(--gold);color:var(--gold)}
 
 /* ============================================================
+   6.5 · KA IEW — the eighth day (market & village)
+   ============================================================ */
+.iew{padding:clamp(6rem,14vh,10rem) 0}
+.iew-grid{display:grid;grid-template-columns:6fr 6fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.iew-copy p{color:var(--sage);max-width:34em;margin-bottom:1.4rem}
+.iew-copy p strong{color:var(--mist);font-weight:600}
+.sec-dark .khasi-word{color:var(--gold)}
+.iew-maxim{
+  margin-top:2.2rem;border-left:2px solid var(--gold);padding:.4rem 0 .4rem 1.2rem;
+  font-family:var(--font-d);font-style:italic;font-weight:340;
+  font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--gold);max-width:30em;
+}
+.iew-maxim span{display:block;margin-top:.4rem;font-size:.72em;color:var(--sage)}
+.wheel{width:min(480px,100%);margin-inline:auto}
+.wheel text{font-family:var(--font-b)}
+.wheel .w-big{font-size:15px;letter-spacing:5px;fill:var(--gold);font-weight:600}
+.wheel .w-sub{font-size:9.5px;letter-spacing:2.4px;fill:var(--moss)}
+.wheel .w-cap{font-size:10px;letter-spacing:2.6px;fill:var(--sage)}
+.iew-node{fill:#0E1B16;stroke:var(--sage);stroke-opacity:.7;stroke-width:1.2}
+.iew-walker{transform-box:view-box;transform-origin:50% 50%;animation:iewWalk 12.8s steps(8,end) infinite}
+@keyframes iewWalk{to{transform:rotate(360deg)}}
+
+/* ---------- Live weather chip ---------- */
+.chip-live{display:inline-flex;align-items:center;gap:.55rem}
+.chip-live[hidden]{display:none}
+.chip-live .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+/* ---------- Hero Khasi greeting ---------- */
+.hero-khasi{margin-top:1.5rem;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hero-khasi span{color:var(--sage);letter-spacing:.16em;text-transform:none;font-weight:340;font-style:italic}
+
+/* ---------- Village ribbon ---------- */
+.marquee--shnong{background:var(--ink2)}
+.marquee--shnong .marquee-track{animation-duration:46s}
+.marquee--shnong .marquee-track span{font-size:clamp(.85rem,1.7vw,1.15rem);color:var(--moss);letter-spacing:.2em}
+.marquee--shnong .marquee-track span.lead{color:var(--gold)}
+
+/* ---------- Footer invitation ---------- */
+.foot-invite{margin-top:clamp(2.5rem,6vh,4rem);text-align:center}
+.foot-invite .invite-line{font-family:var(--font-d);font-style:italic;font-weight:330;font-size:clamp(1.1rem,2.6vw,1.6rem);color:var(--mist);max-width:34em;margin:0 auto}
+.foot-invite .invite-sub{margin:1.1rem auto 0;color:var(--moss);font-size:.92rem;max-width:42em}
+.foot-invite a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(220,165,76,.45)}
+.foot-invite a:hover{border-color:var(--gold)}
+
+/* ============================================================
    Responsive
    ============================================================ */
 @media (max-width:1100px){
@@ -446,7 +492,8 @@ section{position:relative;width:100%}
   .land-rail{position:static}
 }
 @media (max-width:900px){
-  .stone-grid,.harvest-grid,.border-grid,.visit-grid{grid-template-columns:1fr}
+  .stone-grid,.harvest-grid,.border-grid,.visit-grid,.iew-grid{grid-template-columns:1fr}
+  .wheel{width:min(400px,100%)}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(3){border-left:0}
   .stat{border-top:1px solid var(--hair-l)}
@@ -465,7 +512,7 @@ section{position:relative;width:100%}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .marquee-track{animation:none;transform:none}
   .preloader{animation:preOut .01ms .2s forwards}
-  .cloud,.stalk,.fall-strand,.river-flow,.bat,.bird,.scene-mist,.weave-pan,.pollen,.scroll-cue::before{animation:none !important}
+  .cloud,.stalk,.fall-strand,.river-flow,.bat,.bird,.scene-mist,.weave-pan,.pollen,.scroll-cue::before,.iew-walker,.chip-live .dot{animation:none !important}
   .pollen{opacity:0}
   .cursor-glow{display:none}
 }
@@ -490,6 +537,7 @@ section{position:relative;width:100%}
     <a href="#land" data-sec="land"><span>The Land</span></a>
     <a href="#people" data-sec="people"><span>The People</span></a>
     <a href="#harvest" data-sec="harvest"><span>The Harvest</span></a>
+    <a href="#iew" data-sec="iew"><span>Ka Iew</span></a>
     <a href="#borderland" data-sec="borderland"><span>The Borderland</span></a>
     <a href="#visit" data-sec="visit"><span>Visit</span></a>
   </nav>
@@ -535,10 +583,12 @@ section{position:relative;width:100%}
     <p class="hero-kicker">South West Khasi Hills <span class="dia" aria-hidden="true">◆</span> Meghalaya</p>
     <h1 class="hero-title" id="heroTitle" aria-label="Mawkyrwat">MAWKYRWAT</h1>
     <p class="hero-sub">Where the stone holds the sky, and the clouds come home to rest.</p>
+    <p class="hero-khasi">Khublei shibun <span>— a blessing, and a thank-you</span></p>
     <div class="hero-chips">
       <span class="chip">25.37° N <b>·</b> 91.48° E</span>
       <span class="chip">≈75 km from Shillong</span>
       <span class="chip">PIN <b>793114</b></span>
+      <span class="chip chip-live" id="wxChip" hidden><i class="dot" aria-hidden="true"></i><span id="wxTxt"></span></span>
     </div>
   </div>
   <p class="scroll-cue" aria-hidden="true">Scroll</p>
@@ -557,7 +607,7 @@ section{position:relative;width:100%}
   <div class="wrap">
     <div class="stone-grid">
       <header class="sec-head">
-        <p class="sec-index">01 — The Stone</p>
+        <p class="sec-index">01 — Ka Maw · The Stone</p>
         <h2 class="sec-title"><span class="line"><span class="line-inner">A town that begins,</span></span><span class="line"><span class="line-inner">like its name,</span></span><span class="line"><span class="line-inner">with <em>stone</em>.</span></span></h2>
       </header>
       <div class="stone-copy">
@@ -591,7 +641,7 @@ section{position:relative;width:100%}
   <div class="wrap">
     <div class="land-grid">
       <div class="land-rail">
-        <p class="sec-index">The Land · Seven Places</p>
+        <p class="sec-index">Ka Ri — The Land · Seven Places</p>
         <h2 class="sec-title"><span class="line"><span class="line-inner">Seven ways</span></span><span class="line"><span class="line-inner">the hills</span></span><span class="line"><span class="line-inner"><em>fall away</em>.</span></span></h2>
         <p class="lede">From the town the land unfolds in every direction — river valleys, waterfalls, tablelands and yawning caves, until the ridges drop to the <em>plains of Bangladesh</em>. Distances are measured from Mawkyrwat.</p>
       </div>
@@ -797,11 +847,11 @@ section{position:relative;width:100%}
     </svg>
   </div>
   <div class="people-inner">
-    <p class="people-eyebrow">The People · Mother to Daughter</p>
+    <p class="people-eyebrow">Ki Briew — The People · Mother to Daughter</p>
     <p class="quote-line">Here, lineage flows through mothers.</p>
     <p class="quote-line">The youngest daughter — <em>ka khadduh</em> — keeps the hearth,</p>
     <p class="quote-line">and every child carries the mother's clan.</p>
-    <p class="people-caption"><span>Khasi</span><span class="dia" aria-hidden="true">◆</span><span>Garo</span><span class="dia" aria-hidden="true">◆</span><span>Hajong</span><span class="dia" aria-hidden="true">◆</span><span>and Ka Maram — the district's most sacred site</span></p>
+    <p class="people-caption"><span>Khasi</span><span class="dia" aria-hidden="true">◆</span><span>Garo</span><span class="dia" aria-hidden="true">◆</span><span>Hajong</span><span class="dia" aria-hidden="true">◆</span><span>and Ka Maram — the district's most sacred site</span><span class="dia" aria-hidden="true">◆</span><span>each shnong gathered by its Dorbar</span></p>
   </div>
 </section>
 
@@ -844,12 +894,52 @@ section{position:relative;width:100%}
   </div>
 </section>
 
+<!-- ================= 6.5 · KA IEW — THE EIGHTH DAY ================= -->
+<section class="iew sec-dark" id="iew" data-bg="#0E1B16">
+  <div class="wrap">
+    <div class="iew-grid">
+      <div class="wheel" role="img" aria-label="Diagram of the eight-day Khasi market cycle: the market returns every eighth day, so the market day moves one day forward through the week, every week">
+        <svg viewBox="0 0 480 480" focusable="false">
+          <circle cx="240" cy="240" r="216" fill="none" stroke="#E9F0EA" stroke-opacity=".05" stroke-width="1"/>
+          <circle cx="240" cy="240" r="192" fill="none" stroke="#E9F0EA" stroke-opacity=".07" stroke-width="1"/>
+          <circle id="iewRing" cx="240" cy="240" r="170" fill="none" stroke="#C7D5CC" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="4 10"/>
+          <g>
+            <circle class="iew-node" cx="240" cy="70" r="5"/>
+            <circle class="iew-node" cx="360.2" cy="119.8" r="5"/>
+            <circle class="iew-node" cx="410" cy="240" r="5"/>
+            <circle class="iew-node" cx="360.2" cy="360.2" r="5"/>
+            <circle class="iew-node" cx="240" cy="410" r="5"/>
+            <circle class="iew-node" cx="119.8" cy="360.2" r="5"/>
+            <circle class="iew-node" cx="70" cy="240" r="5"/>
+            <circle class="iew-node" cx="119.8" cy="119.8" r="5"/>
+          </g>
+          <g class="iew-walker" aria-hidden="true">
+            <circle cx="240" cy="70" r="13" fill="#DCA54C" opacity=".16"/>
+            <circle cx="240" cy="70" r="5.5" fill="#DCA54C"/>
+          </g>
+          <path d="M240,206 L266,232 L240,258 L214,232 Z" fill="none" stroke="#DCA54C" stroke-width="1.2" opacity=".7"/>
+          <text x="240" y="237" text-anchor="middle" class="w-big">KA IEW</text>
+          <text x="240" y="256" text-anchor="middle" class="w-sub">EVERY EIGHTH DAY</text>
+          <text x="240" y="452" text-anchor="middle" class="w-cap">THE MARKET DAY WALKS THE WEEK</text>
+        </svg>
+      </div>
+      <div class="iew-copy">
+        <p class="sec-index">03 — Ka Iew · The Eighth Day</p>
+        <h2 class="sec-title"><span class="line"><span class="line-inner">The market keeps</span></span><span class="line"><span class="line-inner">its own <em>calendar</em>.</span></span></h2>
+        <p style="margin-top:1.6rem">In these hills the <span class="khasi-word">iew</span> — the market — returns every <strong>eight days</strong>, not seven. So the market day walks: this week a Tuesday, next week a Wednesday, wandering through the calendar like a neighbour who keeps her own time. Mawkyrwat's iew is the district's gathering — produce off the slopes, brooms and bay leaf, news traded as briskly as betel. And when the eighth day lands on a Sunday, many let it pass — pews before stalls.</p>
+        <p>Beneath the commerce sits the older architecture of belonging: <span class="khasi-word">ka ïing</span>, the family; <span class="khasi-word">ka kur</span>, the clan; <span class="khasi-word">ka shnong</span>, the village — each with its dorbar, its sitting-together. Here as in every shnong, the <strong>Dorbar Shnong</strong> gathers under its <strong>Rangbah Shnong</strong> to decide what the village must decide.</p>
+        <p class="iew-maxim">“Tip briew, tip Blei.”<span>— to know people is to know God. The market, the dorbar and the pew all agree.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= 7 · THE BORDERLAND ================= -->
 <section class="borderland sec-dark" id="borderland" data-bg="#0A1410">
   <div class="wrap">
     <div class="border-grid">
       <div class="border-copy">
-        <p class="sec-index">03 — Where the Hills Meet the Plains</p>
+        <p class="sec-index">04 — Where the Hills Meet the Plains</p>
         <h2 class="sec-title"><span class="line"><span class="line-inner">A district on</span></span><span class="line"><span class="line-inner">the <em>edge</em> of things.</span></span></h2>
         <p style="margin-top:1.6rem">South West Khasi Hills sits in the company of its neighbours — <strong>West Khasi Hills</strong> to the north and west, <strong>East Khasi Hills</strong> to the east, <strong>South Garo Hills</strong> at its western shoulder.</p>
         <p>But its whole southern face belongs to the <strong>international border</strong>: the hills simply stop, and far below begin the rivers and rice-flat plains of <strong>Bangladesh</strong>.</p>
@@ -924,7 +1014,7 @@ section{position:relative;width:100%}
         </svg>
       </div>
       <div>
-        <p class="sec-index">04 — Come Quietly</p>
+        <p class="sec-index">05 — Come Quietly</p>
         <h2 class="sec-title"><span class="line"><span class="line-inner">Go slow.</span></span><span class="line"><span class="line-inner">Greet with <em>“Khublei”</em>.</span></span></h2>
         <div class="visit-notes" style="margin-top:2.6rem">
           <div class="note">
@@ -952,6 +1042,15 @@ section{position:relative;width:100%}
     </div>
   </div>
 </section>
+
+<!-- ================= VILLAGE RIBBON ================= -->
+<div class="marquee marquee--shnong" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="lead">Ki Shnong — the villages</span><i>◆</i><span>Mawkyrwat</span><i>◆</i><span>Nongnah</span><i>◆</i><span>Photjaud</span><i>◆</i><span>Mawranglang</span><i>◆</i><span>Nonglang</span><i>◆</i><span>Rangmaw</span><i>◆</i><span>Ranikor</span><i>◆</i><span>Tynnai</span><i>◆</i><span>Iawpaw</span><i>◆</i><span>Phlangja Ud</span><i>◆</i>
+    <span class="lead">Ki Shnong — the villages</span><i>◆</i><span>Mawkyrwat</span><i>◆</i><span>Nongnah</span><i>◆</i><span>Photjaud</span><i>◆</i><span>Mawranglang</span><i>◆</i><span>Nonglang</span><i>◆</i><span>Rangmaw</span><i>◆</i><span>Ranikor</span><i>◆</i><span>Tynnai</span><i>◆</i><span>Iawpaw</span><i>◆</i><span>Phlangja Ud</span><i>◆</i>
+  </div>
+</div>
+<p class="sr-only">The villages and places of these hills: Mawkyrwat, Nongnah, Photjaud, Mawranglang, Nonglang, Rangmaw, Ranikor, Tynnai, Iawpaw, Phlangja Ud.</p>
 </main>
 
 <!-- ================= 9 · FOOTER ================= -->
@@ -959,6 +1058,10 @@ section{position:relative;width:100%}
   <div class="wrap">
     <p class="foot-mark" aria-hidden="true">KHUBLEI.</p>
     <p class="foot-line">Thank you — and may you carry the mist home.</p>
+    <div class="foot-invite">
+      <p class="invite-line">If these hills raised you — if you measure every other rain against this one — this page is yours.</p>
+      <p class="invite-sub">Add what only a shnong remembers: a place, a name, a correction. <a href="https://github.com/nitish0shr/mawkyrwat" target="_blank" rel="noopener noreferrer">Contribute on GitHub</a></p>
+    </div>
     <div class="foot-meta">
       <span>Mawkyrwat · South West Khasi Hills · Meghalaya</span>
       <span>Crafted from district records &amp; open sources, 2026 — facts: <a href="https://southwestkhasihills.gov.in" target="_blank" rel="noopener noreferrer">southwestkhasihills.gov.in</a></span>
@@ -1024,7 +1127,7 @@ section{position:relative;width:100%}
         }
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
-    ['hero', 'stone', 'land', 'people', 'harvest', 'borderland', 'visit'].forEach(function (id) {
+    ['hero', 'stone', 'land', 'people', 'harvest', 'iew', 'borderland', 'visit'].forEach(function (id) {
       var el = doc.getElementById(id);
       if (el) { io.observe(el); }
     });
@@ -1070,6 +1173,34 @@ section{position:relative;width:100%}
     }
     grassG.appendChild(frag);
   }
+
+  /* ---------- Live weather over the town (open-meteo, no key) ---------- */
+  (function () {
+    var chip = doc.getElementById('wxChip'), txt = doc.getElementById('wxTxt');
+    if (!chip || !txt || !window.fetch) { return; }
+    var WX = {
+      0: 'clear sky', 1: 'mostly clear', 2: 'passing clouds', 3: 'overcast',
+      45: 'mist', 48: 'mist', 51: 'drizzle', 53: 'drizzle', 55: 'drizzle',
+      56: 'drizzle', 57: 'drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain',
+      66: 'rain', 67: 'rain', 71: 'snow', 73: 'snow', 75: 'snow', 77: 'snow',
+      80: 'showers', 81: 'showers', 82: 'heavy showers', 85: 'snow', 86: 'snow',
+      95: 'thunder', 96: 'thunder', 99: 'thunder'
+    };
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var tm = ctl ? window.setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=25.37&longitude=91.48&current=temperature_2m,weather_code&timezone=Asia%2FKolkata',
+      ctl ? { signal: ctl.signal } : undefined)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (tm) { window.clearTimeout(tm); }
+        if (!j || !j.current || typeof j.current.temperature_2m !== 'number') { return; }
+        var w = WX[j.current.weather_code] || 'cloud';
+        txt.textContent = 'now over the town · ' + Math.round(j.current.temperature_2m) + '°C · ' + w;
+        chip.hidden = false;
+        if (window.gsap && !REDUCED) { gsap.from(chip, { opacity: 0, y: 12, duration: 0.8 }); }
+      })
+      .catch(function () { /* quiet — the hills don't always report */ });
+  })();
 
   /* ---------- Hero canvas: fireflies + rising mist ---------- */
   var fx = doc.getElementById('fx');
@@ -1253,6 +1384,7 @@ section{position:relative;width:100%}
       }
       gsap.from('.hero-kicker', { opacity: 0, y: 18, duration: 0.9, delay: 1.1 });
       gsap.from('.hero-sub', { opacity: 0, y: 24, duration: 1, delay: 1.95 });
+      gsap.from('.hero-khasi', { opacity: 0, y: 16, duration: 0.9, delay: 2.05 });
       gsap.from('.hero-chips .chip', { opacity: 0, y: 16, duration: 0.8, stagger: 0.12, delay: 2.15 });
       gsap.from('.scroll-cue', { opacity: 0, duration: 1, delay: 2.6 });
 
@@ -1283,7 +1415,7 @@ section{position:relative;width:100%}
       $$('.sec-index').forEach(function (t) {
         gsap.from(t, { opacity: 0, x: -26, duration: 0.8, scrollTrigger: { trigger: t, start: 'top 90%', once: true } });
       });
-      $$('.stone-copy p, .harvest-copy p, .border-copy p:not(.sec-index), .visit-notes .note, .ghost-btn, .land-rail .lede').forEach(function (el) {
+      $$('.stone-copy p, .harvest-copy p, .iew-copy p:not(.sec-index), .border-copy p:not(.sec-index), .visit-notes .note, .ghost-btn, .land-rail .lede').forEach(function (el) {
         gsap.from(el, { opacity: 0, y: 28, duration: 0.9, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
       });
 
@@ -1364,6 +1496,27 @@ section{position:relative;width:100%}
         btl.to(arc, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, '-=1.2');
         gsap.from('.compass text', { opacity: 0, duration: 0.9, stagger: 0.07, scrollTrigger: { trigger: '.compass', start: 'top 70%', once: true } });
       }
+
+      /* --- Ka Iew: eighth-day wheel draws in --- */
+      var iewRing = doc.getElementById('iewRing');
+      if (iewRing && iewRing.getTotalLength) {
+        var iLen = iewRing.getTotalLength();
+        gsap.set(iewRing, { strokeDashoffset: iLen });
+        gsap.to(iewRing, {
+          strokeDashoffset: 0, duration: 2, ease: 'power2.inOut',
+          scrollTrigger: { trigger: '.wheel', start: 'top 78%', once: true }
+        });
+        gsap.from('.wheel .iew-node, .wheel text', {
+          opacity: 0, duration: 0.8, stagger: 0.06,
+          scrollTrigger: { trigger: '.wheel', start: 'top 74%', once: true }
+        });
+      }
+
+      /* --- Footer invitation --- */
+      gsap.from('.foot-invite p', {
+        opacity: 0, y: 22, duration: 0.9, stagger: 0.15,
+        scrollTrigger: { trigger: '.foot-invite', start: 'top 88%', once: true }
+      });
 
       /* --- Visit: route draws on scroll (mask keeps the dashed look) --- */
       var maskPath = doc.getElementById('routeMaskPath');
