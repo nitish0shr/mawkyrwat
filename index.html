@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mawkyrwat — Stone &amp; Cloud · Meghalaya</title>
+<meta name="description" content="Mawkyrwat, headquarters of South West Khasi Hills district, Meghalaya — a cinematic journey through stone, cloud, matrilineal hearths and broom-grass hills, ~75 km from Shillong.">
+<meta property="og:title" content="Mawkyrwat — Stone &amp; Cloud · Meghalaya">
+<meta property="og:description" content="Where the stone holds the sky, and the clouds come home to rest. The highland headquarters of South West Khasi Hills, Meghalaya, India.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1410'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)' fill='%23DCA54C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   MAWKYRWAT — STONE & CLOUD
+   Design system: ink-pine / mist / jade / gold
+   ============================================================ */
+:root{
+  --ink:#0A1410;
+  --ink2:#0E1B16;
+  --ink3:#070D0A;
+  --mist:#E9F0EA;
+  --sage:#C7D5CC;
+  --jade:#3E6B52;
+  --moss:#7FA98C;
+  --gold:#DCA54C;
+  --teal:#5C8A8A;
+  --paper:#F3F1EA;
+  --ink-text:#17221C;
+  --hair-d:rgba(233,240,234,.16);
+  --hair-l:rgba(10,20,16,.22);
+  --font-d:"Fraunces",Georgia,serif;
+  --font-b:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(1.25rem,5vw,6rem);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--ink);
+  color:var(--mist);
+  font-family:var(--font-b);
+  font-weight:340;
+  font-size:clamp(1rem,.95rem + .3vw,1.125rem);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--ink)}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+main{position:relative;z-index:1}
+section{position:relative;width:100%}
+.wrap{width:min(1280px,100% - 2*var(--pad));margin-inline:auto}
+
+/* Dark / light section scaffolding.
+   background-color lives here as the no-JS fallback;
+   JS makes sections transparent and crossfades <body> instead. */
+.sec-dark{background-color:var(--ink2);color:var(--mist)}
+.sec-light{background-color:var(--paper);color:var(--ink-text)}
+
+/* ---------- Film grain ---------- */
+.grain{
+  position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Preloader (CSS auto-dismisses; JS may dismiss earlier) ---------- */
+.preloader{
+  position:fixed;inset:0;z-index:300;background:var(--ink);
+  display:grid;place-items:center;
+  animation:preOut .65s ease 1.05s forwards;
+}
+.preloader.is-done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility .5s ease}
+@keyframes preOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+.pre-word{
+  font-family:var(--font-d);font-style:italic;font-weight:340;
+  font-size:clamp(2rem,6vw,3.6rem);color:var(--mist);letter-spacing:.01em;
+  animation:preWord 1.5s ease both;
+}
+.pre-word em{font-style:italic;color:var(--gold)}
+@keyframes preWord{0%{opacity:0;transform:translateY(14px);filter:blur(8px)}30%{opacity:1;transform:none;filter:none}85%{opacity:1}100%{opacity:.85}}
+.pre-bar{
+  position:absolute;left:50%;bottom:18vh;transform:translateX(-50%);
+  width:min(220px,40vw);height:1px;background:var(--hair-d);overflow:hidden;
+}
+.pre-bar::after{
+  content:"";position:absolute;inset:0;background:var(--gold);
+  transform-origin:left;transform:scaleX(0);animation:preBar 1.25s ease-in-out .1s forwards;
+}
+@keyframes preBar{to{transform:scaleX(1)}}
+
+/* ---------- Fixed chrome ---------- */
+.chrome{position:fixed;inset:0;z-index:90;pointer-events:none}
+.progress{
+  position:absolute;top:0;left:0;height:2px;width:100%;background:var(--gold);
+  transform-origin:left;transform:scaleX(0);
+}
+.brand{
+  position:absolute;top:1.4rem;left:clamp(1.25rem,4vw,3rem);
+  font-size:.72rem;letter-spacing:.42em;font-weight:500;color:var(--mist);
+  mix-blend-mode:difference;pointer-events:auto;text-decoration:none;
+}
+.brand b{color:var(--gold);font-weight:500}
+.locale{
+  position:absolute;top:1.4rem;right:clamp(1.25rem,4vw,3rem);
+  font-size:.72rem;letter-spacing:.28em;color:var(--mist);mix-blend-mode:difference;
+}
+
+/* Dot nav (desktop only) */
+.dotnav{position:absolute;right:1.6rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.1rem;pointer-events:auto}
+.dotnav a{position:relative;width:9px;height:9px;border-radius:50%;border:1px solid var(--sage);opacity:.55;transition:opacity .3s,background .3s,transform .3s;display:block}
+.dotnav a:hover,.dotnav a:focus-visible{opacity:1;transform:scale(1.25)}
+.dotnav a.is-active{background:var(--gold);border-color:var(--gold);opacity:1}
+.dotnav a span{
+  position:absolute;right:1.4rem;top:50%;transform:translateY(-50%) translateX(6px);
+  font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);
+  background:rgba(7,13,10,.7);padding:.3rem .6rem;border:1px solid var(--hair-d);border-radius:2px;
+  opacity:0;white-space:nowrap;transition:opacity .25s,transform .25s;pointer-events:none;
+}
+.dotnav a:hover span,.dotnav a:focus-visible span{opacity:1;transform:translateY(-50%) translateX(0)}
+@media (max-width:1023px){.dotnav{display:none}}
+
+/* Custom cursor glow (pointer:fine only; element added/used by JS) */
+.cursor-glow{
+  position:fixed;left:0;top:0;z-index:95;width:34px;height:34px;border-radius:50%;
+  pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,rgba(220,165,76,.85) 0%,rgba(220,165,76,.18) 45%,transparent 70%);
+  transform:translate(-50%,-50%);
+}
+@media (pointer:coarse),(max-width:767px){.cursor-glow{display:none}}
+
+/* ---------- Hairline + section header grammar ---------- */
+.sec-index{
+  font-size:.74rem;letter-spacing:.4em;text-transform:uppercase;font-weight:500;
+  color:var(--gold);margin-bottom:1.6rem;
+}
+.sec-title{
+  font-family:var(--font-d);font-weight:330;line-height:1.04;
+  font-size:clamp(2.3rem,5.4vw,4.6rem);letter-spacing:-.01em;
+}
+.sec-title .line{display:block;overflow:hidden}
+.sec-title .line-inner{display:block}
+.sec-title em{font-style:italic;color:var(--gold);font-weight:340}
+.sec-light .sec-title em{color:#A87420}
+.lede{max-width:34em}
+
+/* ============================================================
+   01 · HERO — the abode of the clouds
+   ============================================================ */
+.hero{
+  min-height:100vh;min-height:100svh;
+  display:grid;place-items:center;
+  overflow:hidden;
+  background:linear-gradient(180deg,#060B12 0%,#0A1623 26%,#0C1B1A 58%,var(--ink) 100%);
+}
+.hero-sky{position:absolute;inset:0;pointer-events:none}
+.hero-stars{position:absolute;inset:0;opacity:.5}
+.hero-layer{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;will-change:transform}
+.hero-layer svg{width:100%;height:100%}
+.layer-1{height:72%}
+.layer-2{height:58%}
+.layer-3{height:46%}
+.layer-4{height:35%}
+.layer-5{height:25%}
+
+/* drifting cloud banks */
+.cloud{
+  position:absolute;border-radius:50%;pointer-events:none;
+  filter:blur(46px);will-change:transform;
+  background:radial-gradient(closest-side,rgba(233,240,234,.17),rgba(233,240,234,0) 72%);
+}
+.cloud-a{width:58vw;height:24vh;top:16%;left:-12%;animation:driftA 84s ease-in-out infinite alternate}
+.cloud-b{width:46vw;height:20vh;top:38%;right:-14%;animation:driftB 64s ease-in-out infinite alternate}
+.cloud-c{width:64vw;height:26vh;bottom:6%;left:8%;opacity:.7;animation:driftA 102s ease-in-out -30s infinite alternate-reverse}
+@keyframes driftA{from{transform:translateX(-6vw)}to{transform:translateX(14vw)}}
+@keyframes driftB{from{transform:translateX(8vw)}to{transform:translateX(-12vw)}}
+
+.hero-fx{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+.hero-content{position:relative;z-index:3;text-align:center;padding:0 var(--pad);will-change:transform}
+.hero-kicker{
+  font-size:clamp(.66rem,1.6vw,.8rem);letter-spacing:.5em;text-transform:uppercase;
+  color:var(--sage);font-weight:500;margin-bottom:2rem;
+}
+.hero-kicker .dia{color:var(--gold)}
+.hero-title{
+  font-family:var(--font-d);font-weight:320;letter-spacing:.02em;line-height:.96;
+  font-size:clamp(3.5rem,12vw,11rem);color:var(--mist);
+  text-shadow:0 0 60px rgba(127,169,140,.18);
+}
+.hero-title .ch{display:inline-block;will-change:transform,filter}
+.hero-sub{
+  font-family:var(--font-d);font-style:italic;font-weight:330;
+  font-size:clamp(1.05rem,2.6vw,1.5rem);color:var(--sage);
+  max-width:36ch;margin:2.2rem auto 0;line-height:1.5;
+}
+.hero-chips{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
+.chip{
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+  border:1px solid var(--hair-d);border-radius:99px;padding:.55rem 1.1rem;color:var(--sage);
+  background:rgba(7,13,10,.35);backdrop-filter:blur(4px);
+}
+.chip b{color:var(--gold);font-weight:500}
+
+.scroll-cue{
+  position:absolute;left:50%;bottom:2.4rem;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:.9rem;
+  font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;color:var(--sage);
+}
+.scroll-cue::before{
+  content:"";width:1px;height:56px;background:linear-gradient(var(--gold),transparent);
+  animation:cueDrop 2.2s ease-in-out infinite;transform-origin:top;
+}
+@keyframes cueDrop{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ============================================================
+   02 · MARQUEE divider
+   ============================================================ */
+.marquee{
+  background:var(--ink3);border-block:1px solid var(--hair-d);
+  padding:1.5rem 0;overflow:hidden;white-space:nowrap;
+}
+.marquee-track{display:inline-flex;align-items:baseline;gap:3.2rem;padding-right:3.2rem;will-change:transform;animation:marquee 30s linear infinite}
+.marquee-track span{
+  font-family:var(--font-d);font-style:italic;font-weight:330;
+  font-size:clamp(1rem,2.2vw,1.55rem);color:var(--sage);
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.marquee-track i{font-style:normal;color:var(--gold);font-size:.8em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   03 · THE STONE — light editorial
+   ============================================================ */
+.stone{padding:clamp(6rem,14vh,10rem) 0 clamp(5rem,12vh,9rem)}
+.stone-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.stone-copy p{margin-bottom:1.4rem;max-width:34em;color:#2A352E}
+.stone-copy p strong{font-weight:600;color:var(--ink-text)}
+.stone-copy .drop::first-letter,
+.harvest-copy .drop::first-letter{
+  font-family:var(--font-d);font-weight:500;float:left;
+  font-size:3.6em;line-height:.82;padding:.06em .12em 0 0;color:var(--jade);
+}
+.sec-light :focus-visible{outline-color:#8a6a2b}
+.khasi-word{font-family:var(--font-d);font-style:italic;color:#A87420}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--hair-l);margin-top:clamp(3rem,8vh,5.5rem);
+}
+.stat{
+  padding:clamp(1.4rem,3vw,2.4rem) clamp(1rem,2vw,2rem);
+  border-left:1px solid var(--hair-l);
+}
+.stat:first-child{border-left:0}
+.stat-num{
+  font-family:var(--font-d);font-weight:430;color:#A87420;
+  font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1;display:block;
+  font-variant-numeric:tabular-nums;
+}
+.stat-unit{font-size:.5em;font-style:italic;font-weight:340;letter-spacing:0;color:#8a6a2b}
+.stat-label{display:block;margin-top:.8rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#5A6A5E;font-weight:500}
+
+/* ============================================================
+   04 · THE LAND — sticky rail + 7 generative scenes
+   ============================================================ */
+.land{padding:clamp(6rem,14vh,10rem) 0}
+.land-grid{display:grid;grid-template-columns:minmax(260px,4fr) 8fr;gap:clamp(2.5rem,5vw,5rem);align-items:start}
+.land-rail{position:sticky;top:14vh}
+.land-rail .lede{color:var(--sage);margin-top:1.6rem;max-width:26em}
+.land-rail .lede em{font-family:var(--font-d);font-style:italic;color:var(--gold)}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.1rem,2.2vw,1.8rem)}
+@media (min-width:1440px){.cards{grid-template-columns:repeat(3,1fr)}}
+.place-card{
+  position:relative;border:1px solid var(--hair-d);border-radius:10px;
+  background:linear-gradient(170deg,rgba(233,240,234,.045),rgba(233,240,234,.012));
+  overflow:hidden;transform-style:preserve-3d;will-change:transform;
+  transition:border-color .4s ease,box-shadow .4s ease;
+}
+.place-card:hover,.place-card:focus-visible{
+  border-color:rgba(220,165,76,.55);
+  box-shadow:0 18px 50px -18px rgba(0,0,0,.65),0 0 0 1px rgba(220,165,76,.18),0 0 36px -8px rgba(220,165,76,.22);
+}
+.card-scene{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--hair-d);background:var(--ink3)}
+.card-scene svg{width:100%;height:100%;transform:scale(1.06);will-change:transform}
+.card-meta{padding:1.2rem 1.3rem 1.4rem}
+.card-meta .chip{padding:.35rem .8rem;font-size:.6rem;background:transparent}
+.card-meta h3{
+  font-family:var(--font-d);font-weight:420;font-size:1.3rem;letter-spacing:.01em;
+  margin:.85rem 0 .45rem;color:var(--mist);
+}
+.card-meta h3 small{display:block;font-family:var(--font-b);font-weight:500;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--moss);margin-top:.35rem}
+.card-meta p{font-size:.88rem;color:var(--sage);line-height:1.6}
+
+/* scene micro-animations (decorative; paused under reduced motion) */
+.fall-strand{stroke-dasharray:7 11;animation:fallFlow 1.3s linear infinite}
+@keyframes fallFlow{to{stroke-dashoffset:-36}}
+.river-flow{stroke-dasharray:10 14;animation:riverFlow 3.2s linear infinite}
+@keyframes riverFlow{to{stroke-dashoffset:-48}}
+.bat{animation:batBob 3.4s ease-in-out infinite alternate}
+.bat.b2{animation-delay:-1.2s}.bat.b3{animation-delay:-2.1s}
+@keyframes batBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.bird{animation:birdGlide 9s ease-in-out infinite alternate}
+@keyframes birdGlide{from{transform:translate(0,0)}to{transform:translate(26px,-9px)}}
+.scene-mist{animation:sceneMist 7s ease-in-out infinite alternate}
+@keyframes sceneMist{from{opacity:.25;transform:translateX(-8px)}to{opacity:.55;transform:translateX(10px)}}
+
+/* ============================================================
+   05 · THE PEOPLE — pinned matrilineal quote
+   ============================================================ */
+.people{
+  min-height:100vh;display:grid;place-items:center;overflow:hidden;
+  background-image:linear-gradient(180deg,rgba(10,20,16,0) 0%,rgba(62,107,82,.22) 48%,rgba(10,20,16,0) 100%);
+  padding:clamp(6rem,14vh,9rem) 0;
+}
+.weave{
+  position:absolute;inset:0;pointer-events:none;opacity:.12;
+}
+.weave svg{width:100%;height:100%}
+.weave .weave-pan{animation:weavePan 60s linear infinite}
+@keyframes weavePan{to{transform:translateX(-160px)}}
+.people-inner{position:relative;text-align:center;max-width:62rem;margin-inline:auto;padding:0 var(--pad)}
+.people-eyebrow{font-size:.72rem;letter-spacing:.46em;text-transform:uppercase;color:var(--moss);font-weight:500;margin-bottom:2.6rem}
+.quote-line{
+  font-family:var(--font-d);font-style:italic;font-weight:330;line-height:1.32;
+  font-size:clamp(1.5rem,4vw,3rem);color:var(--mist);margin-bottom:.6em;
+}
+.quote-line .w{display:inline-block;white-space:pre-wrap}
+.quote-line em{color:var(--gold);font-weight:380}
+.people-caption{
+  margin-top:3rem;display:inline-flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center;
+  font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);
+  border-top:1px solid var(--hair-d);padding-top:1.6rem;
+}
+.people-caption .dia{color:var(--gold)}
+
+/* Khasi-weave divider band */
+.weave-divider{height:54px;background:var(--ink3);border-block:1px solid var(--hair-d);overflow:hidden}
+.weave-divider svg{width:100%;height:100%;opacity:.7}
+
+/* ============================================================
+   06 · THE HARVEST — winter gold
+   ============================================================ */
+.harvest{padding:clamp(6rem,14vh,10rem) 0 0;overflow:hidden}
+.harvest-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2.5rem,6vw,6rem)}
+.harvest-copy p{margin-bottom:1.4rem;max-width:34em;color:#2A352E}
+.harvest-copy .khasi-word{white-space:nowrap}
+.harvest-note{
+  margin-top:2.2rem;border-left:2px solid var(--gold);padding:.4rem 0 .4rem 1.2rem;
+  font-family:var(--font-d);font-style:italic;font-size:1.12rem;color:#5b4716;max-width:30em;
+}
+.grass-band{position:relative;margin-top:clamp(3.5rem,9vh,6.5rem);height:clamp(150px,24vh,230px)}
+.grass-band svg{position:absolute;inset:0;width:100%;height:100%}
+.stalk{transform-origin:bottom center;animation:sway 4.6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.6deg)}to{transform:rotate(3.2deg)}}
+.pollen{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0;filter:blur(.5px);animation:pollen 7s ease-in-out infinite}
+@keyframes pollen{0%{opacity:0;transform:translateY(0)}18%{opacity:.85}100%{opacity:0;transform:translateY(-130px) translateX(18px)}}
+
+/* ============================================================
+   07 · THE BORDERLAND — compass diagram
+   ============================================================ */
+.borderland{padding:clamp(6rem,14vh,10rem) 0}
+.border-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.border-copy p{color:var(--sage);max-width:30em;margin-bottom:1.3rem}
+.border-copy p strong{color:var(--mist);font-weight:600}
+.border-south{
+  border-left:2px solid var(--gold);padding:.4rem 0 .4rem 1.2rem;margin-top:2rem;
+  font-family:var(--font-d);font-style:italic;font-size:1.1rem;color:var(--gold);max-width:28em;
+}
+.compass{width:min(560px,100%);margin-inline:auto}
+.compass text{font-family:var(--font-b)}
+.compass .c-card{font-size:11px;letter-spacing:4px;fill:var(--gold);font-weight:600}
+.compass .c-name{font-size:12.5px;letter-spacing:1.6px;fill:var(--sage);font-weight:500}
+.compass .c-sub{font-size:10px;letter-spacing:2px;fill:var(--moss)}
+
+/* ============================================================
+   08 · VISIT — come quietly
+   ============================================================ */
+.visit{padding:clamp(6rem,14vh,10rem) 0}
+.visit-grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.route{width:min(300px,72vw);margin-inline:auto}
+.route text{font-family:var(--font-b)}
+.route .r-stop{font-size:15px;letter-spacing:2.5px;font-weight:600;fill:var(--ink-text)}
+.route .r-sub{font-size:10px;letter-spacing:2px;fill:#5A6A5E}
+.route .r-mid{font-size:10.5px;letter-spacing:2.4px;fill:#A87420;font-weight:600}
+.visit-notes{display:grid;gap:0;border:1px solid var(--hair-l)}
+.note{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:baseline;padding:1.35rem clamp(1.1rem,2.5vw,1.8rem);border-top:1px solid var(--hair-l)}
+.note:first-child{border-top:0}
+.note-k{font-family:var(--font-d);font-style:italic;font-size:1.05rem;color:#A87420;min-width:7.5ch}
+.note-v{color:#2A352E;font-size:.95rem}
+.note-v .khasi-word{font-size:1.05em}
+.ghost-btn{
+  display:inline-flex;align-items:center;gap:.9rem;margin-top:2.2rem;
+  font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;
+  color:var(--ink-text);text-decoration:none;border:1px solid var(--hair-l);
+  padding:1.05rem 1.7rem;border-radius:99px;
+  transition:background .35s ease,color .35s ease,border-color .35s ease;
+}
+.ghost-btn svg{transition:transform .35s ease}
+.ghost-btn:hover,.ghost-btn:focus-visible{background:var(--ink);color:var(--mist);border-color:var(--ink)}
+.ghost-btn:hover svg{transform:translateX(5px)}
+
+/* ============================================================
+   09 · FOOTER
+   ============================================================ */
+.footer{background-color:var(--ink3);color:var(--mist);padding:clamp(5rem,12vh,8rem) 0 2.4rem;overflow:hidden}
+.foot-mark{
+  font-family:var(--font-d);font-weight:430;line-height:.9;letter-spacing:.02em;
+  font-size:clamp(4rem,16.5vw,15rem);text-align:center;color:transparent;
+  -webkit-text-stroke:1px rgba(199,213,204,.3);user-select:none;
+}
+.foot-line{
+  text-align:center;font-family:var(--font-d);font-style:italic;
+  font-size:clamp(1.05rem,2.4vw,1.4rem);color:var(--sage);margin-top:2.4rem;
+}
+.foot-meta{
+  margin-top:clamp(3rem,8vh,5rem);padding-top:1.6rem;border-top:1px solid var(--hair-d);
+  display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center;
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--moss);
+}
+.foot-meta a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--hair-d)}
+.foot-meta a:hover{color:var(--gold);border-color:var(--gold)}
+.to-top{
+  display:inline-flex;align-items:center;gap:.7rem;background:none;border:1px solid var(--hair-d);
+  color:var(--sage);border-radius:99px;padding:.75rem 1.3rem;cursor:pointer;
+  font:inherit;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;
+  transition:border-color .3s,color .3s;
+}
+.to-top:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1100px){
+  .land-grid{grid-template-columns:1fr}
+  .land-rail{position:static}
+}
+@media (max-width:900px){
+  .stone-grid,.harvest-grid,.border-grid,.visit-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat{border-top:1px solid var(--hair-l)}
+  .stat:nth-child(-n+2){border-top:0}
+  .compass{width:min(440px,100%)}
+}
+@media (max-width:700px){
+  .cards{grid-template-columns:1fr}
+  .hero-chips{gap:.55rem}
+}
+
+/* ============================================================
+   Reduced motion — calm everything
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .marquee-track{animation:none;transform:none}
+  .preloader{animation:preOut .01ms .2s forwards}
+  .cloud,.stalk,.fall-strand,.river-flow,.bat,.bird,.scene-mist,.weave-pan,.pollen,.scroll-cue::before{animation:none !important}
+  .pollen{opacity:0}
+  .cursor-glow{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <p class="pre-word">Khublei<em>.</em></p>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- ================= FIXED CHROME ================= -->
+<header class="chrome">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <a class="brand" href="#hero">MAWKYRWAT<b> ·</b></a>
+  <p class="locale">Meghalaya · India</p>
+  <nav class="dotnav" id="dotnav" aria-label="Section navigation">
+    <a href="#hero" data-sec="hero"><span>Cloud</span></a>
+    <a href="#stone" data-sec="stone"><span>The Stone</span></a>
+    <a href="#land" data-sec="land"><span>The Land</span></a>
+    <a href="#people" data-sec="people"><span>The People</span></a>
+    <a href="#harvest" data-sec="harvest"><span>The Harvest</span></a>
+    <a href="#borderland" data-sec="borderland"><span>The Borderland</span></a>
+    <a href="#visit" data-sec="visit"><span>Visit</span></a>
+  </nav>
+</header>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="main">
+<!-- ================= 1 · HERO ================= -->
+<section class="hero" id="hero" data-bg="#0A1410" aria-label="Mawkyrwat — abode of the clouds">
+  <div class="hero-sky" aria-hidden="true">
+    <svg class="hero-stars" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMin slice" focusable="false">
+      <g fill="#E9F0EA">
+        <circle cx="120" cy="90" r="1.1" opacity=".7"/><circle cx="310" cy="150" r=".8" opacity=".5"/>
+        <circle cx="520" cy="60" r="1.3" opacity=".8"/><circle cx="700" cy="180" r=".7" opacity=".4"/>
+        <circle cx="860" cy="80" r="1" opacity=".6"/><circle cx="1020" cy="140" r=".8" opacity=".5"/>
+        <circle cx="1180" cy="70" r="1.2" opacity=".75"/><circle cx="1330" cy="170" r=".7" opacity=".45"/>
+        <circle cx="220" cy="240" r=".7" opacity=".4"/><circle cx="960" cy="250" r=".9" opacity=".5"/>
+        <circle cx="1390" cy="40" r=".9" opacity=".6"/><circle cx="60" cy="190" r=".8" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="cloud cloud-a"></div>
+    <div class="cloud cloud-b"></div>
+    <div class="hero-layer layer-1" data-speed="7">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false"><path fill="#22372C" d="M0,225 C170,175 330,205 480,162 C640,118 770,192 930,150 C1090,110 1250,182 1440,140 L1440,360 L0,360 Z"/></svg>
+    </div>
+    <div class="hero-layer layer-2" data-speed="12">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false"><path fill="#1A2B21" d="M0,252 C160,210 305,242 470,200 C650,155 825,236 990,196 C1160,152 1305,226 1440,186 L1440,360 L0,360 Z"/></svg>
+    </div>
+    <div class="hero-layer layer-3" data-speed="18">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false"><path fill="#13211A" d="M0,280 C200,232 365,276 540,236 C720,196 885,266 1060,226 C1225,190 1335,256 1440,226 L1440,360 L0,360 Z"/></svg>
+    </div>
+    <div class="cloud cloud-c"></div>
+    <div class="hero-layer layer-4" data-speed="26">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false"><path fill="#0D1812" d="M0,300 C225,262 425,306 620,266 C820,228 1005,296 1180,258 C1305,234 1385,276 1440,260 L1440,360 L0,360 Z"/></svg>
+    </div>
+    <div class="hero-layer layer-5" data-speed="36">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none" focusable="false"><path fill="#0A1410" d="M0,322 C245,288 480,330 720,296 C960,264 1205,322 1440,290 L1440,360 L0,360 Z"/></svg>
+    </div>
+  </div>
+  <canvas class="hero-fx" id="fx" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="hero-kicker">South West Khasi Hills <span class="dia" aria-hidden="true">◆</span> Meghalaya</p>
+    <h1 class="hero-title" id="heroTitle" aria-label="Mawkyrwat">MAWKYRWAT</h1>
+    <p class="hero-sub">Where the stone holds the sky, and the clouds come home to rest.</p>
+    <div class="hero-chips">
+      <span class="chip">25.37° N <b>·</b> 91.48° E</span>
+      <span class="chip">≈75 km from Shillong</span>
+      <span class="chip">PIN <b>793114</b></span>
+    </div>
+  </div>
+  <p class="scroll-cue" aria-hidden="true">Scroll</p>
+</section>
+
+<!-- ================= 2 · MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Abode of the Clouds</span><i>◆</i><span>Maw means Stone</span><i>◆</i><span>District Headquarters since 2012</span><i>◆</i><span>Land of the Khasi Hills</span><i>◆</i><span>75 km from Shillong</span><i>◆</i>
+    <span>Abode of the Clouds</span><i>◆</i><span>Maw means Stone</span><i>◆</i><span>District Headquarters since 2012</span><i>◆</i><span>Land of the Khasi Hills</span><i>◆</i><span>75 km from Shillong</span><i>◆</i>
+  </div>
+</div>
+
+<!-- ================= 3 · THE STONE ================= -->
+<section class="stone sec-light" id="stone" data-bg="#F3F1EA">
+  <div class="wrap">
+    <div class="stone-grid">
+      <header class="sec-head">
+        <p class="sec-index">01 — The Stone</p>
+        <h2 class="sec-title"><span class="line"><span class="line-inner">A town that begins,</span></span><span class="line"><span class="line-inner">like its name,</span></span><span class="line"><span class="line-inner">with <em>stone</em>.</span></span></h2>
+      </header>
+      <div class="stone-copy">
+        <p class="drop">In Khasi, <span class="khasi-word">maw</span> means stone — and so many places in these hills carry it like a family name: Maw-this, Maw-that, markers of rock in a land otherwise made of weather. Mawkyrwat is one of them, a highland town in the Khasi Hills of Meghalaya — the state whose own name means <strong>“abode of the clouds.”</strong></p>
+        <p>It became a Civil Sub-Division on <strong>26 June 1982</strong>; three decades later, on <strong>3 August 2012</strong>, the South West Khasi Hills district was carved out of West Khasi Hills, and Mawkyrwat became its headquarters — the quiet administrative heart of a district of two C&amp;RD blocks, <strong>Mawkyrwat and Ranikor</strong>, where Khasi, Garo, Hajong and other communities live among the ridges.</p>
+        <div class="stats" aria-label="District figures">
+          <div class="stat">
+            <span class="stat-num" data-count="75" data-from="0">75<span class="stat-unit"> km</span></span>
+            <span class="stat-label">from Shillong</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="1341" data-from="0" data-locale="1">1,341<span class="stat-unit"> km²</span></span>
+            <span class="stat-label">district area</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="110152" data-from="0" data-locale="1">110,152</span>
+            <span class="stat-label">people · census 2011</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="2012" data-from="1982" data-year="1">2012</span>
+            <span class="stat-label">district est. · 3 Aug</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 · THE LAND ================= -->
+<section class="land sec-dark" id="land" data-bg="#0E1B16">
+  <div class="wrap">
+    <div class="land-grid">
+      <div class="land-rail">
+        <p class="sec-index">The Land · Seven Places</p>
+        <h2 class="sec-title"><span class="line"><span class="line-inner">Seven ways</span></span><span class="line"><span class="line-inner">the hills</span></span><span class="line"><span class="line-inner"><em>fall away</em>.</span></span></h2>
+        <p class="lede">From the town the land unfolds in every direction — river valleys, waterfalls, tablelands and yawning caves, until the ridges drop to the <em>plains of Bangladesh</em>. Distances are measured from Mawkyrwat.</p>
+      </div>
+      <div class="cards" id="cards">
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="rlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13241D"/><stop offset="1" stop-color="#2A4438"/></linearGradient>
+                <linearGradient id="rlRiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C8A8A"/><stop offset="1" stop-color="#3A5C5C"/></linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#rlSky)"/>
+              <circle cx="252" cy="40" r="22" fill="#DCA54C" opacity=".16"/>
+              <path d="M0,86 C60,72 130,90 200,76 C260,66 300,80 320,72 L320,200 L0,200 Z" fill="#16291F"/>
+              <path d="M0,96 L150,200 L0,200 Z" fill="#0D1812"/>
+              <path d="M320,90 L180,200 L320,200 Z" fill="#0B1510"/>
+              <path d="M160,92 C150,116 178,128 162,150 C148,170 172,184 160,200 L196,200 C180,180 206,166 188,144 C174,126 196,110 178,92 Z" fill="url(#rlRiv)" opacity=".9"/>
+              <path class="river-flow" d="M170,94 C162,116 186,130 172,152 C160,172 184,186 176,200" fill="none" stroke="#9FCACA" stroke-width="1.4" opacity=".7"/>
+              <ellipse class="scene-mist" cx="120" cy="100" rx="70" ry="12" fill="#E9F0EA" opacity=".35"/>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">5 KM</span>
+            <h3>Rilang View Point<small>Mawranglang</small></h3>
+            <p>A river valley on the Nongstoin–Mawkyrwat road — a favourite halt for picnics and angling above the Rilang.</p>
+          </div>
+        </article>
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="dnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1F18"/><stop offset="1" stop-color="#1C332A"/></linearGradient>
+                <linearGradient id="dnFall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F0EA" stop-opacity=".85"/><stop offset="1" stop-color="#9FC4C4" stop-opacity=".5"/></linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#dnSky)"/>
+              <path d="M0,0 L132,0 L120,52 L138,108 L122,160 L0,160 Z" fill="#0C1711"/>
+              <path d="M320,0 L196,0 L206,46 L190,104 L208,160 L320,160 Z" fill="#0A1410"/>
+              <rect x="140" y="0" width="44" height="160" fill="url(#dnFall)" opacity=".5"/>
+              <path class="fall-strand" d="M148,0 L146,160" stroke="#E9F0EA" stroke-width="2" fill="none" opacity=".85"/>
+              <path class="fall-strand" style="animation-delay:-.4s" d="M160,0 L160,160" stroke="#E9F0EA" stroke-width="2.6" fill="none" opacity=".95"/>
+              <path class="fall-strand" style="animation-delay:-.8s" d="M172,0 L175,160" stroke="#E9F0EA" stroke-width="1.8" fill="none" opacity=".75"/>
+              <ellipse cx="161" cy="170" rx="58" ry="14" fill="#5C8A8A" opacity=".55"/>
+              <ellipse cx="161" cy="170" rx="34" ry="8" fill="#9FC4C4" opacity=".5"/>
+              <ellipse class="scene-mist" cx="161" cy="152" rx="46" ry="10" fill="#E9F0EA" opacity=".4"/>
+              <circle cx="96" cy="178" r="2.4" fill="#7FA98C" opacity=".8"/><circle cx="236" cy="182" r="2" fill="#7FA98C" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">8 KM</span>
+            <h3>Dongnob Falls<small>Photjaud</small></h3>
+            <p>White strands of water dropping through pine-dark rock near the village of Photjaud.</p>
+          </div>
+        </article>
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="tySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2C24"/><stop offset=".55" stop-color="#3E5C4C"/><stop offset="1" stop-color="#6E8878"/></linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#tySky)"/>
+              <circle cx="80" cy="52" r="26" fill="#DCA54C" opacity=".3"/>
+              <rect x="0" y="96" width="320" height="14" fill="#C7D5CC" opacity=".28"/>
+              <rect x="0" y="110" width="320" height="22" fill="#A9BCAE" opacity=".22"/>
+              <path class="river-flow" d="M0,118 C70,112 130,124 210,116 C270,110 300,120 320,114" fill="none" stroke="#5C8A8A" stroke-width="2.4" opacity=".8"/>
+              <path class="river-flow" style="animation-delay:-1.4s" d="M0,128 C90,134 170,122 250,130 C290,134 310,128 320,130" fill="none" stroke="#5C8A8A" stroke-width="1.8" opacity=".6"/>
+              <path d="M0,150 L46,134 L120,138 L210,130 L282,138 L320,132 L320,200 L0,200 Z" fill="#0E1B16"/>
+              <path d="M0,168 L84,156 L186,162 L290,152 L320,158 L320,200 L0,200 Z" fill="#0A1410"/>
+              <ellipse class="scene-mist" cx="190" cy="104" rx="84" ry="9" fill="#E9F0EA" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">12 KM</span>
+            <h3>Tynnai View Point</h3>
+            <p>A tableland with long views over the plains and rivers of Bangladesh, glinting far below the edge.</p>
+          </div>
+        </article>
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="phCave" cx=".5" cy=".62" r=".75"><stop offset="0" stop-color="#020503"/><stop offset=".62" stop-color="#081009"/><stop offset="1" stop-color="#13241B"/></radialGradient>
+              </defs>
+              <rect width="320" height="64" fill="#7E9889"/>
+              <rect width="320" height="34" fill="#A9BCAE" opacity=".5"/>
+              <g stroke="#2E4A38" stroke-width="1.6" opacity=".9">
+                <path d="M26,64 L22,46"/><path d="M58,64 L62,44"/><path d="M104,64 L100,48"/><path d="M150,64 L155,45"/><path d="M206,64 L202,47"/><path d="M252,64 L257,44"/><path d="M292,64 L288,48"/>
+              </g>
+              <rect y="58" width="320" height="142" fill="url(#phCave)"/>
+              <path d="M0,58 L320,58 L320,76 L296,70 L274,96 L252,72 L234,112 L212,74 L190,128 L168,76 L150,104 L130,72 L108,140 L88,74 L66,96 L44,70 L20,84 L0,72 Z" fill="#16291F"/>
+              <path d="M60,200 L72,164 L84,200 Z" fill="#1C332A"/>
+              <path d="M236,200 L248,152 L262,200 Z" fill="#1C332A"/>
+              <ellipse class="scene-mist" cx="160" cy="186" rx="90" ry="9" fill="#7FA98C" opacity=".22"/>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">16 KM</span>
+            <h3>Phlangja Ud Cave</h3>
+            <p>Stalactites in the dark below, grassland above — and from that grass, the Bangladesh plains on the horizon.</p>
+          </div>
+        </article>
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="umSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11211A"/><stop offset="1" stop-color="#22382C"/></linearGradient>
+                <linearGradient id="umRiv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E9C9C"/><stop offset="1" stop-color="#46716E"/></linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#umSky)"/>
+              <path d="M0,70 C80,58 180,74 320,60 L320,200 L0,200 Z" fill="#15271E"/>
+              <path d="M0,108 C90,96 210,112 320,100 L320,200 L0,200 Z" fill="#0E1B15"/>
+              <path d="M-4,64 C60,78 40,104 110,112 C190,120 150,148 232,154 C280,158 300,170 322,168 L322,184 C290,186 252,176 212,170 C140,160 188,128 104,124 C30,120 64,86 -4,76 Z" fill="url(#umRiv)" opacity=".92"/>
+              <path class="river-flow" d="M-4,70 C58,84 48,106 116,116 C196,126 162,150 240,158 C284,162 304,174 322,175" fill="none" stroke="#A8CFCF" stroke-width="1.5" opacity=".75"/>
+              <ellipse cx="282" cy="178" rx="52" ry="16" fill="#46716E" opacity=".95"/>
+              <ellipse cx="282" cy="176" rx="36" ry="9" fill="#6E9C9C" opacity=".7"/>
+              <ellipse class="scene-mist" cx="100" cy="86" rx="64" ry="9" fill="#E9F0EA" opacity=".3"/>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">18 KM</span>
+            <h3>Umngi River</h3>
+            <p>The longest river of the Mawkyrwat sub-division, winding off the hills toward Umpung lake.</p>
+          </div>
+        </article>
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="iaSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243A2E"/><stop offset=".5" stop-color="#51705E"/><stop offset="1" stop-color="#8DA695"/></linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="url(#iaSky)"/>
+              <g stroke="#F0F4F0" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round">
+                <path d="M36,38 L46,28 L56,38"/><path d="M60,40 L72,26 L84,40"/><path d="M88,39 L97,31 L106,39"/>
+              </g>
+              <rect x="0" y="64" width="320" height="10" fill="#C7D5CC" opacity=".3"/>
+              <rect x="0" y="74" width="320" height="16" fill="#9DB3A2" opacity=".3"/>
+              <path class="river-flow" d="M0,82 C84,76 180,88 320,80" fill="none" stroke="#5C8A8A" stroke-width="2" opacity=".7"/>
+              <path d="M0,108 C70,98 130,112 200,102 C260,94 300,106 320,100 L320,200 L0,200 Z" fill="#1B2F24"/>
+              <path d="M0,140 C90,128 230,144 320,132 L320,200 L0,200 Z" fill="#112018"/>
+              <path d="M0,170 L320,158 L320,200 L0,200 Z" fill="#0A1410"/>
+              <g class="bird" stroke="#0A1410" stroke-width="2" fill="none" stroke-linecap="round">
+                <path d="M196,50 Q202,44 208,50"/><path d="M208,50 Q214,44 220,50"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">30 KM</span>
+            <h3>Iawpaw Plateau<small>southwest of Nongnah</small></h3>
+            <p>Bird's-eye sweeps of hills and the Bangladesh plains — and on the clearest days, the Himalayas.</p>
+          </div>
+        </article>
+
+        <article class="place-card" tabindex="0">
+          <div class="card-scene">
+            <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="syCave" cx=".5" cy=".55" r=".8"><stop offset="0" stop-color="#030605"/><stop offset=".55" stop-color="#0A130D"/><stop offset="1" stop-color="#1B2F24"/></radialGradient>
+                <linearGradient id="syRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A463E"/><stop offset="1" stop-color="#252E28"/></linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="#13241B"/>
+              <path d="M0,0 L320,0 L320,200 L0,200 Z" fill="url(#syCave)"/>
+              <path d="M0,0 L320,0 L320,30 L290,52 L262,34 L240,70 L214,40 L188,86 L160,42 L134,78 L110,38 L84,64 L58,36 L30,54 L0,34 Z" fill="#22372C"/>
+              <path d="M0,200 L0,150 L34,128 L70,148 L96,134 L96,200 Z" fill="#1B2F24"/>
+              <path d="M320,200 L320,142 L286,124 L252,144 L226,132 L226,200 Z" fill="#1B2F24"/>
+              <path d="M132,200 L150,96 L170,96 L190,200 Z" fill="url(#syRoad)"/>
+              <path class="river-flow" d="M160,98 L160,200" stroke="#DCA54C" stroke-width="2" stroke-dasharray="8 10" fill="none" opacity=".8"/>
+              <circle cx="160" cy="74" r="20" fill="#C7D5CC" opacity=".2"/>
+              <g fill="#0A1410">
+                <path class="bat" d="M108,52 q5,-7 9,0 q4,-7 9,0 l-9,5 Z"/>
+                <path class="bat b2" d="M206,64 q4,-6 8,0 q4,-6 8,0 l-8,4 Z"/>
+                <path class="bat b3" d="M158,34 q4,-6 8,0 q4,-6 8,0 l-8,4 Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-meta">
+            <span class="chip">≈3 KM</span>
+            <h3>Synrangbah Cave<small>Nonglang</small></h3>
+            <p>A yawning cave the Mawkyrwat–Photjaud road passes through; people and cattle shelter here in storms, beneath a roof of bats.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 · THE PEOPLE ================= -->
+<section class="people sec-dark" id="people" data-bg="#0A1410" data-keep-bg>
+  <div class="weave" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <pattern id="weaveP" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M40,8 L72,40 L40,72 L8,40 Z" fill="none" stroke="#7FA98C" stroke-width="1"/>
+          <path d="M40,24 L56,40 L40,56 L24,40 Z" fill="none" stroke="#DCA54C" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <g class="weave-pan"><rect width="1760" height="800" fill="url(#weaveP)"/></g>
+    </svg>
+  </div>
+  <div class="people-inner">
+    <p class="people-eyebrow">The People · Mother to Daughter</p>
+    <p class="quote-line">Here, lineage flows through mothers.</p>
+    <p class="quote-line">The youngest daughter — <em>ka khadduh</em> — keeps the hearth,</p>
+    <p class="quote-line">and every child carries the mother's clan.</p>
+    <p class="people-caption"><span>Khasi</span><span class="dia" aria-hidden="true">◆</span><span>Garo</span><span class="dia" aria-hidden="true">◆</span><span>Hajong</span><span class="dia" aria-hidden="true">◆</span><span>and Ka Maram — the district's most sacred site</span></p>
+  </div>
+</section>
+
+<div class="weave-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 54" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <pattern id="weaveD" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M27,9 L45,27 L27,45 L9,27 Z" fill="none" stroke="#3E6B52" stroke-width="1"/>
+      <circle cx="27" cy="27" r="2" fill="#DCA54C"/>
+    </pattern>
+    <rect width="1440" height="54" fill="url(#weaveD)"/>
+  </svg>
+</div>
+
+<!-- ================= 6 · THE HARVEST ================= -->
+<section class="harvest sec-light" id="harvest" data-bg="#F3F1EA">
+  <div class="wrap">
+    <div class="harvest-grid">
+      <header class="sec-head">
+        <p class="sec-index">02 — Winter Gold</p>
+        <h2 class="sec-title"><span class="line"><span class="line-inner">A harvest the wind</span></span><span class="line"><span class="line-inner">taught to <em>bend</em>.</span></span></h2>
+      </header>
+      <div class="harvest-copy">
+        <p class="drop">Life here is worked out of the slopes. On the terraced shoulders of the hills, farming families coax their living from thin highland soil — and the proudest crop of all is <strong>broom grass</strong> (<em>Thysanolaena</em>), the feathery plumes that become the brooms of half of India.</p>
+        <p>When winter dries the air, the hillsides turn to harvest: broom grass is cut, dried and bundled into <strong>winter gold</strong> — the major cash crop of these hills — alongside <strong>bay leaf</strong> and the other produce of hill agriculture that travels down the same slow roads to market.</p>
+        <p class="harvest-note">The mist waters it, the slope holds it, the winter pays for it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grass-band" id="grassBand" aria-hidden="true">
+    <svg viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <rect x="0" y="222" width="1440" height="8" fill="#5b4716" opacity=".55"/>
+      <g id="grassG"></g>
+    </svg>
+    <span class="pollen" style="left:18%;bottom:36%;animation-delay:.4s"></span>
+    <span class="pollen" style="left:36%;bottom:46%;animation-delay:2.2s"></span>
+    <span class="pollen" style="left:55%;bottom:40%;animation-delay:4.1s"></span>
+    <span class="pollen" style="left:71%;bottom:50%;animation-delay:1.3s"></span>
+    <span class="pollen" style="left:86%;bottom:38%;animation-delay:3.4s"></span>
+    <span class="pollen" style="left:8%;bottom:52%;animation-delay:5.2s"></span>
+  </div>
+</section>
+
+<!-- ================= 7 · THE BORDERLAND ================= -->
+<section class="borderland sec-dark" id="borderland" data-bg="#0A1410">
+  <div class="wrap">
+    <div class="border-grid">
+      <div class="border-copy">
+        <p class="sec-index">03 — Where the Hills Meet the Plains</p>
+        <h2 class="sec-title"><span class="line"><span class="line-inner">A district on</span></span><span class="line"><span class="line-inner">the <em>edge</em> of things.</span></span></h2>
+        <p style="margin-top:1.6rem">South West Khasi Hills sits in the company of its neighbours — <strong>West Khasi Hills</strong> to the north and west, <strong>East Khasi Hills</strong> to the east, <strong>South Garo Hills</strong> at its western shoulder.</p>
+        <p>But its whole southern face belongs to the <strong>international border</strong>: the hills simply stop, and far below begin the rivers and rice-flat plains of <strong>Bangladesh</strong>.</p>
+        <p class="border-south">From Tynnai and Iawpaw you can stand on the rim and watch another country breathe.</p>
+      </div>
+      <div class="compass" role="img" aria-label="Compass diagram of South West Khasi Hills district borders: West Khasi Hills to the north, East Khasi Hills to the east, Bangladesh to the south, West Khasi Hills and South Garo Hills to the west">
+        <svg viewBox="0 0 600 600" focusable="false">
+          <circle cx="300" cy="300" r="252" fill="none" stroke="#E9F0EA" stroke-opacity=".05" stroke-width="1"/>
+          <circle cx="300" cy="300" r="220" fill="none" stroke="#E9F0EA" stroke-opacity=".07" stroke-width="1"/>
+          <circle id="innerRing" cx="300" cy="300" r="126" fill="none" stroke="#7FA98C" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 8"/>
+          <circle id="ringDash" cx="300" cy="300" r="180" fill="none" stroke="#C7D5CC" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 10"/>
+          <path id="southArc" d="M 172.7 427.3 A 180 180 0 0 0 427.3 427.3" fill="none" stroke="#DCA54C" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="#E9F0EA" stroke-opacity=".14" stroke-dasharray="1 7">
+            <line x1="300" y1="132" x2="300" y2="468"/>
+            <line x1="132" y1="300" x2="468" y2="300"/>
+          </g>
+          <g stroke="#DCA54C" stroke-width="2">
+            <line x1="300" y1="112" x2="300" y2="126"/>
+            <line x1="300" y1="474" x2="300" y2="488"/>
+            <line x1="112" y1="300" x2="126" y2="300"/>
+            <line x1="474" y1="300" x2="488" y2="300"/>
+          </g>
+          <g>
+            <path d="M288,278 L300,268 L312,278 L309,336 L291,336 Z" fill="#22372C" stroke="#7FA98C" stroke-opacity=".5" stroke-width="1"/>
+            <path d="M300,236 L312,248 L300,260 L288,248 Z" fill="#DCA54C"/>
+            <text x="300" y="362" text-anchor="middle" class="c-sub">MAWKYRWAT · HQ</text>
+          </g>
+          <text x="300" y="78" text-anchor="middle" class="c-card">N</text>
+          <text x="300" y="98" text-anchor="middle" class="c-name">WEST KHASI HILLS</text>
+          <text x="592" y="290" text-anchor="end" class="c-card">E</text>
+          <text x="592" y="310" text-anchor="end" class="c-name">EAST KHASI HILLS</text>
+          <text x="300" y="534" text-anchor="middle" class="c-card" fill="#DCA54C">S</text>
+          <text x="300" y="556" text-anchor="middle" class="c-name" fill="#DCA54C" style="fill:#DCA54C">BANGLADESH</text>
+          <text x="300" y="574" text-anchor="middle" class="c-sub">THE HILLS FALL TO THE PLAINS</text>
+          <text x="8" y="290" text-anchor="start" class="c-card">W</text>
+          <text x="8" y="310" text-anchor="start" class="c-name">WEST KHASI HILLS</text>
+          <text x="8" y="328" text-anchor="start" class="c-name">&amp; SOUTH GARO HILLS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 · VISIT ================= -->
+<section class="visit sec-light" id="visit" data-bg="#F3F1EA">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div class="route" role="img" aria-label="Route diagram: Shillong to Mawkyrwat, about 75 kilometres, roughly 3 hours on hill roads">
+        <svg viewBox="0 0 300 640" focusable="false">
+          <defs>
+            <mask id="routeMask">
+              <path id="routeMaskPath" d="M150,84 C104,162 202,222 150,302 C98,382 208,440 150,546" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+            </mask>
+          </defs>
+          <path id="routePath" mask="url(#routeMask)" d="M150,84 C104,162 202,222 150,302 C98,382 208,440 150,546" fill="none" stroke="#DCA54C" stroke-width="2.4" stroke-dasharray="7 9" stroke-linecap="round"/>
+          <g>
+            <circle cx="150" cy="70" r="11" fill="none" stroke="#17221C" stroke-width="1.4"/>
+            <circle cx="150" cy="70" r="4.5" fill="#17221C"/>
+            <text x="150" y="36" text-anchor="middle" class="r-stop">SHILLONG</text>
+            <text x="150" y="52" text-anchor="middle" class="r-sub">STATE CAPITAL</text>
+          </g>
+          <g>
+            <circle id="routeDot" cx="150" cy="560" r="11" fill="none" stroke="#A87420" stroke-width="1.6"/>
+            <circle cx="150" cy="560" r="4.5" fill="#DCA54C" stroke="#A87420" stroke-width="1"/>
+            <text x="150" y="596" text-anchor="middle" class="r-stop">MAWKYRWAT</text>
+            <text x="150" y="612" text-anchor="middle" class="r-sub">DISTRICT HQ · PIN 793114</text>
+          </g>
+          <text x="196" y="306" text-anchor="start" class="r-mid">≈75 KM</text>
+          <text x="196" y="322" text-anchor="start" class="r-sub">~3 HRS · HILL ROADS</text>
+          <circle cx="160" cy="222" r="2.6" fill="#A87420" opacity=".6"/>
+          <circle cx="142" cy="430" r="2.6" fill="#A87420" opacity=".6"/>
+        </svg>
+      </div>
+      <div>
+        <p class="sec-index">04 — Come Quietly</p>
+        <h2 class="sec-title"><span class="line"><span class="line-inner">Go slow.</span></span><span class="line"><span class="line-inner">Greet with <em>“Khublei”</em>.</span></span></h2>
+        <div class="visit-notes" style="margin-top:2.6rem">
+          <div class="note">
+            <span class="note-k">Season</span>
+            <span class="note-v"><strong>October to April</strong> brings the clearest skies — the months when the view points actually give you their views.</span>
+          </div>
+          <div class="note">
+            <span class="note-k">Monsoon</span>
+            <span class="note-v"><strong>June to September</strong> is monsoon drama: heavy rain, full waterfalls, roads that ask for patience.</span>
+          </div>
+          <div class="note">
+            <span class="note-k">Pack</span>
+            <span class="note-v">Carry layers — highland evenings are cold even when the afternoons are kind.</span>
+          </div>
+          <div class="note">
+            <span class="note-k">Manners</span>
+            <span class="note-v">Go slow, walk gently around sacred ground, and greet with <span class="khasi-word">“Khublei.”</span> It means thank you, and it opens doors.</span>
+          </div>
+        </div>
+        <a class="ghost-btn" href="https://maps.google.com/?q=Mawkyrwat,Meghalaya" target="_blank" rel="noopener noreferrer">
+          Plan the drive
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true" focusable="false"><path d="M1 6 H14 M10 1.5 L14.5 6 L10 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= 9 · FOOTER ================= -->
+<footer class="footer" id="footer" data-bg="#070D0A">
+  <div class="wrap">
+    <p class="foot-mark" aria-hidden="true">KHUBLEI.</p>
+    <p class="foot-line">Thank you — and may you carry the mist home.</p>
+    <div class="foot-meta">
+      <span>Mawkyrwat · South West Khasi Hills · Meghalaya</span>
+      <span>Crafted from district records &amp; open sources, 2026 — facts: <a href="https://southwestkhasihills.gov.in" target="_blank" rel="noopener noreferrer">southwestkhasihills.gov.in</a></span>
+      <a class="to-top" href="#hero" id="toTop">Back to the clouds
+        <svg width="11" height="13" viewBox="0 0 11 13" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 12 V1.5 M1 6 L5.5 1.5 L10 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============================================================
+   MAWKYRWAT — STONE & CLOUD · script
+   All initial "hidden" states are applied from JS only, so the
+   page remains fully readable if scripts or the CDN fail.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var doc = document, root = doc.documentElement;
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia('(pointer: fine)').matches;
+
+  function $(s, c) { return (c || doc).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+
+  /* ---------- Preloader: CSS auto-dismisses; JS dismisses earlier ---------- */
+  var pre = doc.getElementById('preloader');
+  function donePre() { if (pre) { pre.classList.add('is-done'); } }
+  if (pre) {
+    window.setTimeout(donePre, 1000);
+    window.addEventListener('scroll', donePre, { once: true, passive: true });
+    window.addEventListener('pointerdown', donePre, { once: true, passive: true });
+    window.addEventListener('keydown', donePre, { once: true });
+  }
+
+  /* ---------- Scroll progress hairline ---------- */
+  var prog = doc.getElementById('progress'), progTick = false;
+  function setProg() {
+    progTick = false;
+    var h = root.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY || root.scrollTop || 0) / h : 0;
+    if (prog) { prog.style.transform = 'scaleX(' + Math.min(Math.max(p, 0), 1) + ')'; }
+  }
+  window.addEventListener('scroll', function () {
+    if (!progTick) { progTick = true; window.requestAnimationFrame(setProg); }
+  }, { passive: true });
+  setProg();
+
+  /* ---------- Dot nav active state (works without GSAP) ---------- */
+  var dots = $$('#dotnav a');
+  if (dots.length && 'IntersectionObserver' in window) {
+    var dotMap = {};
+    dots.forEach(function (a) { dotMap[a.getAttribute('data-sec')] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          dots.forEach(function (a) { a.classList.remove('is-active'); });
+          var a = dotMap[en.target.id];
+          if (a) { a.classList.add('is-active'); }
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    ['hero', 'stone', 'land', 'people', 'harvest', 'borderland', 'visit'].forEach(function (id) {
+      var el = doc.getElementById(id);
+      if (el) { io.observe(el); }
+    });
+  }
+
+  /* ---------- Broom-grass band: ~40 generated, swaying stalks ---------- */
+  var grassG = doc.getElementById('grassG');
+  if (grassG) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var N = 40, frag = doc.createDocumentFragment(), i, k;
+    for (i = 0; i < N; i++) {
+      var x = 18 + (1404 / (N - 1)) * i + (Math.random() * 22 - 11);
+      var h = 95 + Math.random() * 100;
+      var lean = Math.random() * 16 - 8;
+      var g = doc.createElementNS(NS, 'g');
+      g.setAttribute('class', 'stalk');
+      g.setAttribute('style',
+        'animation-delay:-' + (Math.random() * 4.6).toFixed(2) + 's;' +
+        'animation-duration:' + (3.8 + Math.random() * 2.4).toFixed(2) + 's;' +
+        'transform-box:fill-box');
+      var stem = doc.createElementNS(NS, 'path');
+      stem.setAttribute('d', 'M' + x.toFixed(1) + ',226 Q' + (x + lean * 0.4).toFixed(1) + ',' +
+        (226 - h * 0.55).toFixed(1) + ' ' + (x + lean).toFixed(1) + ',' + (226 - h).toFixed(1));
+      stem.setAttribute('fill', 'none');
+      stem.setAttribute('stroke', i % 3 === 0 ? '#8a6a2b' : '#5b7a52');
+      stem.setAttribute('stroke-width', (1 + Math.random()).toFixed(2));
+      g.appendChild(stem);
+      var tx = x + lean, ty = 226 - h;
+      for (k = 0; k < 5; k++) {
+        var plume = doc.createElementNS(NS, 'path');
+        var ang = -0.9 + k * 0.45, len = 14 + Math.random() * 14;
+        plume.setAttribute('d', 'M' + tx.toFixed(1) + ',' + ty.toFixed(1) +
+          ' q' + (Math.sin(ang) * len * 0.6).toFixed(1) + ',' + (-len * 0.5).toFixed(1) +
+          ' ' + (Math.sin(ang) * len).toFixed(1) + ',' + (-Math.cos(ang * 0.5) * len * 0.8).toFixed(1));
+        plume.setAttribute('fill', 'none');
+        plume.setAttribute('stroke', '#DCA54C');
+        plume.setAttribute('stroke-opacity', (0.45 + Math.random() * 0.4).toFixed(2));
+        plume.setAttribute('stroke-width', '1.1');
+        plume.setAttribute('stroke-linecap', 'round');
+        g.appendChild(plume);
+      }
+      frag.appendChild(g);
+    }
+    grassG.appendChild(frag);
+  }
+
+  /* ---------- Hero canvas: fireflies + rising mist ---------- */
+  var fx = doc.getElementById('fx');
+  if (fx && !REDUCED && fx.getContext) {
+    var ctx = fx.getContext('2d');
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var MOBILE = window.innerWidth < 768;
+    var N_FLY = MOBILE ? 22 : 55, N_MIST = MOBILE ? 5 : 9;
+    var W = 0, H = 0, flies = [], mists = [], rafId = 0, running = false;
+
+    function size() {
+      W = fx.clientWidth; H = fx.clientHeight;
+      fx.width = Math.round(W * DPR);
+      fx.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function seed() {
+      flies = []; mists = [];
+      var i;
+      for (i = 0; i < N_FLY; i++) {
+        flies.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 0.8 + Math.random() * 1.6,
+          a: Math.random() * Math.PI * 2,
+          v: 0.12 + Math.random() * 0.3,
+          ph: Math.random() * Math.PI * 2,
+          tw: 0.5 + Math.random() * 1.4
+        });
+      }
+      for (i = 0; i < N_MIST; i++) {
+        mists.push({
+          x: Math.random() * W, y: H * 0.45 + Math.random() * H * 0.6,
+          r: 60 + Math.random() * 120,
+          s: 0.08 + Math.random() * 0.22,
+          o: 0.025 + Math.random() * 0.035
+        });
+      }
+    }
+    function tick(t) {
+      rafId = window.requestAnimationFrame(tick);
+      ctx.clearRect(0, 0, W, H);
+      var i, f, m, grad, tw;
+      for (i = 0; i < mists.length; i++) {
+        m = mists[i];
+        m.y -= m.s;
+        m.x += Math.sin(t * 0.0001 + i) * 0.18;
+        if (m.y < -m.r) { m.y = H + m.r; m.x = Math.random() * W; }
+        grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+        grad.addColorStop(0, 'rgba(233,240,234,' + m.o + ')');
+        grad.addColorStop(1, 'rgba(233,240,234,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, 6.2832);
+        ctx.fill();
+      }
+      for (i = 0; i < flies.length; i++) {
+        f = flies[i];
+        f.a += (Math.random() - 0.5) * 0.18;
+        f.x += Math.cos(f.a) * f.v;
+        f.y += Math.sin(f.a) * f.v * 0.7;
+        if (f.x < -12) { f.x = W + 12; } if (f.x > W + 12) { f.x = -12; }
+        if (f.y < -12) { f.y = H + 12; } if (f.y > H + 12) { f.y = -12; }
+        tw = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.001 * f.tw + f.ph));
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(220,165,76,' + (0.75 * tw).toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(220,165,76,.9)';
+        ctx.shadowBlur = 10 * tw;
+        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+    function start() { if (!running) { running = true; rafId = window.requestAnimationFrame(tick); } }
+    function stop() { running = false; window.cancelAnimationFrame(rafId); }
+
+    size(); seed(); start();
+    var resizeT;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeT);
+      resizeT = window.setTimeout(function () { size(); seed(); }, 200);
+    }, { passive: true });
+    doc.addEventListener('visibilitychange', function () {
+      if (doc.hidden) { stop(); } else { start(); }
+    });
+  }
+
+  /* ---------- Custom cursor glow (pointer:fine, desktop, motion-ok) ---------- */
+  var glow = doc.getElementById('cursorGlow');
+  if (glow && FINE && !REDUCED && window.innerWidth >= 768) {
+    var gx = -100, gy = -100, cx = -100, cy = -100, glowScale = 1, shown = false;
+    doc.addEventListener('pointermove', function (e) {
+      gx = e.clientX; gy = e.clientY;
+      if (!shown) { shown = true; cx = gx; cy = gy; glow.style.opacity = '1'; }
+    }, { passive: true });
+    doc.addEventListener('pointerleave', function () {
+      shown = false; glow.style.opacity = '0';
+    });
+    doc.addEventListener('pointerover', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('a,button,.place-card') : null;
+      glowScale = t ? 2.1 : 1;
+    }, { passive: true });
+    (function glowLoop() {
+      cx += (gx - cx) * 0.16;
+      cy += (gy - cy) * 0.16;
+      glow.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) translate(-50%,-50%) scale(' + glowScale + ')';
+      window.requestAnimationFrame(glowLoop);
+    })();
+  }
+
+  /* ---------- GSAP scroll choreography ---------- */
+  function initGsap() {
+    if (!(window.gsap && window.ScrollTrigger)) {
+      root.classList.remove('js'); /* graceful CSS-only fallback */
+      return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.defaults({ ease: 'power3.out' });
+
+    /* Body background crossfades between dark and light passages.
+       Sections keep solid CSS backgrounds as the no-JS fallback;
+       here we hand the colour over to <body>. */
+    if (!REDUCED) {
+      gsap.set(doc.body, { backgroundColor: '#0A1410' });
+      $$('[data-bg]').forEach(function (sec) {
+        if (!sec.hasAttribute('data-keep-bg')) { sec.style.backgroundColor = 'transparent'; }
+        function tint() {
+          gsap.to(doc.body, { backgroundColor: sec.getAttribute('data-bg'), duration: 0.7, ease: 'power1.inOut', overwrite: 'auto' });
+        }
+        ScrollTrigger.create({ trigger: sec, start: 'top 72%', end: 'bottom 72%', onEnter: tint, onEnterBack: tint });
+      });
+    }
+
+    /* Split the hero title into letters (no-JS keeps plain text) */
+    var title = doc.getElementById('heroTitle'), chars = [];
+    if (title) {
+      var txt = title.textContent.replace(/\s+/g, '');
+      title.textContent = '';
+      txt.split('').forEach(function (c) {
+        var s = doc.createElement('span');
+        s.className = 'ch';
+        s.textContent = c;
+        title.appendChild(s);
+      });
+      chars = $$('.ch', title);
+    }
+
+    /* Split quote lines into words (no-JS keeps plain text) */
+    function splitWords(node) {
+      if (node.nodeType === 3) {
+        var parts = node.nodeValue.split(/(\s+)/), f = doc.createDocumentFragment();
+        parts.forEach(function (p) {
+          if (!p) { return; }
+          if (/^\s+$/.test(p)) { f.appendChild(doc.createTextNode(p)); }
+          else {
+            var s = doc.createElement('span');
+            s.className = 'w';
+            s.textContent = p;
+            f.appendChild(s);
+          }
+        });
+        node.parentNode.replaceChild(f, node);
+      } else if (node.nodeType === 1) {
+        Array.prototype.slice.call(node.childNodes).forEach(splitWords);
+      }
+    }
+    $$('.quote-line').forEach(function (q) {
+      Array.prototype.slice.call(q.childNodes).forEach(splitWords);
+    });
+
+    var mm = gsap.matchMedia();
+    mm.add({
+      ok: '(prefers-reduced-motion: no-preference)',
+      desktop: '(min-width: 768px)'
+    }, function (ctx) {
+      var c = ctx.conditions;
+      if (!c.ok) { return; } /* reduced motion: static, readable, instant */
+
+      /* --- Hero intro (waits for the preloader beat) --- */
+      if (chars.length) {
+        gsap.from(chars, { yPercent: 62, opacity: 0, filter: 'blur(12px)', duration: 1.15, stagger: 0.055, delay: 1.25 });
+      }
+      gsap.from('.hero-kicker', { opacity: 0, y: 18, duration: 0.9, delay: 1.1 });
+      gsap.from('.hero-sub', { opacity: 0, y: 24, duration: 1, delay: 1.95 });
+      gsap.from('.hero-chips .chip', { opacity: 0, y: 16, duration: 0.8, stagger: 0.12, delay: 2.15 });
+      gsap.from('.scroll-cue', { opacity: 0, duration: 1, delay: 2.6 });
+
+      /* --- Hero parallax: each ridge scrubs at its own speed --- */
+      $$('.hero-layer').forEach(function (layer) {
+        var sp = parseFloat(layer.getAttribute('data-speed')) || 10;
+        gsap.to(layer, {
+          yPercent: sp, ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        });
+      });
+      gsap.to('.hero-content', {
+        yPercent: -28, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: '70% top', scrub: true }
+      });
+      gsap.to('.scroll-cue', {
+        opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: '22% top', scrub: true }
+      });
+
+      /* --- Section heading line reveals --- */
+      $$('.sec-title').forEach(function (t) {
+        gsap.from($$('.line-inner', t), {
+          yPercent: 112, duration: 1.05, stagger: 0.12, ease: 'power4.out',
+          scrollTrigger: { trigger: t, start: 'top 84%', once: true }
+        });
+      });
+      $$('.sec-index').forEach(function (t) {
+        gsap.from(t, { opacity: 0, x: -26, duration: 0.8, scrollTrigger: { trigger: t, start: 'top 90%', once: true } });
+      });
+      $$('.stone-copy p, .harvest-copy p, .border-copy p:not(.sec-index), .visit-notes .note, .ghost-btn, .land-rail .lede').forEach(function (el) {
+        gsap.from(el, { opacity: 0, y: 28, duration: 0.9, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+
+      /* --- Stat counters --- */
+      $$('.stat-num').forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-count'), 10);
+        var from = parseInt(el.getAttribute('data-from') || '0', 10);
+        var useLocale = el.hasAttribute('data-locale');
+        var node = el.firstChild; /* the text node holding the final value */
+        if (!node || node.nodeType !== 3 || isNaN(target)) { return; }
+        function fmt(v) { return useLocale ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)); }
+        var obj = { v: from };
+        node.nodeValue = fmt(from);
+        gsap.to(obj, {
+          v: target, duration: 2.1, ease: 'power2.out', snap: { v: 1 },
+          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+          onUpdate: function () { node.nodeValue = fmt(obj.v); }
+        });
+      });
+      gsap.from('.stats', { opacity: 0, y: 36, duration: 1, scrollTrigger: { trigger: '.stats', start: 'top 88%', once: true } });
+
+      /* --- Place cards: staggered rise --- */
+      ScrollTrigger.batch('.place-card', {
+        start: 'top 88%', once: true,
+        onEnter: function (els) { gsap.from(els, { y: 56, opacity: 0, duration: 1, stagger: 0.12 }); }
+      });
+
+      /* --- The People --- */
+      var words = $$('.quote-line .w');
+      if (c.desktop) {
+        var pinTl = gsap.timeline({
+          scrollTrigger: { trigger: '#people', start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 }
+        });
+        pinTl.from('.people-eyebrow', { opacity: 0, y: 20, ease: 'none' }, 0);
+        if (words.length) { pinTl.from(words, { opacity: 0.08, y: 14, filter: 'blur(5px)', stagger: 0.06, ease: 'none' }, 0.05); }
+        pinTl.from('.people-caption', { opacity: 0, y: 24, ease: 'none' }, '>-0.08');
+      } else {
+        gsap.from('.quote-line', { opacity: 0, y: 30, duration: 1, stagger: 0.18, scrollTrigger: { trigger: '#people', start: 'top 72%', once: true } });
+        gsap.from('.people-caption', { opacity: 0, y: 20, duration: 0.9, scrollTrigger: { trigger: '.people-caption', start: 'top 92%', once: true } });
+      }
+
+      /* --- Card tilt toward cursor (desktop, fine pointer) --- */
+      if (c.desktop && FINE) {
+        $$('.place-card').forEach(function (card) {
+          var scene = $('.card-scene svg', card);
+          gsap.set(card, { transformPerspective: 800 });
+          var rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power2.out' });
+          var ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power2.out' });
+          var sx = scene ? gsap.quickTo(scene, 'x', { duration: 0.6, ease: 'power2.out' }) : null;
+          var sy = scene ? gsap.quickTo(scene, 'y', { duration: 0.6, ease: 'power2.out' }) : null;
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            var nx = (e.clientX - r.left) / r.width - 0.5;
+            var ny = (e.clientY - r.top) / r.height - 0.5;
+            rx(-ny * 7); ry(nx * 9);
+            if (sx) { sx(nx * -10); sy(ny * -7); }
+          }, { passive: true });
+          card.addEventListener('pointerleave', function () {
+            rx(0); ry(0);
+            if (sx) { sx(0); sy(0); }
+          }, { passive: true });
+        });
+      }
+
+      /* --- Borderland: dashed ring + gold south arc draw in --- */
+      var ring = doc.getElementById('ringDash');
+      var arc = doc.getElementById('southArc');
+      var inner = doc.getElementById('innerRing');
+      if (ring && arc && ring.getTotalLength) {
+        var ringLen = ring.getTotalLength();
+        var arcLen = arc.getTotalLength();
+        gsap.set(ring, { strokeDashoffset: ringLen });
+        gsap.set(arc, { strokeDasharray: arcLen, strokeDashoffset: arcLen });
+        if (inner) { gsap.set(inner, { opacity: 0 }); }
+        var btl = gsap.timeline({ scrollTrigger: { trigger: '.compass', start: 'top 75%', once: true } });
+        btl.to(ring, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' });
+        if (inner) { btl.to(inner, { opacity: 1, duration: 1 }, '-=1.4'); }
+        btl.to(arc, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, '-=1.2');
+        gsap.from('.compass text', { opacity: 0, duration: 0.9, stagger: 0.07, scrollTrigger: { trigger: '.compass', start: 'top 70%', once: true } });
+      }
+
+      /* --- Visit: route draws on scroll (mask keeps the dashed look) --- */
+      var maskPath = doc.getElementById('routeMaskPath');
+      if (maskPath && maskPath.getTotalLength) {
+        var mLen = maskPath.getTotalLength();
+        gsap.set(maskPath, { strokeDasharray: mLen, strokeDashoffset: mLen });
+        gsap.to(maskPath, {
+          strokeDashoffset: 0, ease: 'none',
+          scrollTrigger: { trigger: '.route', start: 'top 80%', end: 'top 28%', scrub: 1 }
+        });
+        gsap.from('.route text, .route circle', {
+          opacity: 0, duration: 0.8, stagger: 0.05,
+          scrollTrigger: { trigger: '.route', start: 'top 78%', once: true }
+        });
+      }
+
+      /* --- Footer --- */
+      gsap.from('.foot-mark', { y: 90, opacity: 0, duration: 1.3, scrollTrigger: { trigger: '.footer', start: 'top 82%', once: true } });
+      gsap.from('.foot-line', { opacity: 0, y: 24, duration: 1, scrollTrigger: { trigger: '.footer', start: 'top 70%', once: true } });
+    });
+
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', initGsap);
+  } else {
+    initGsap();
+  }
+})();
+</script>
+</body>
+</html>
